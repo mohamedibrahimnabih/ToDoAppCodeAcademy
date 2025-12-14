@@ -1,0 +1,48 @@
+﻿<div class="container">
+    <div class="row mb-3 align-items-center my-3">
+        <div class="col-md-12">
+            <h2 class="display-6">Create new Request</h2>
+        </div>
+    </div>
+
+    <div class="row my-3">
+        <div class="col-12">
+            <form method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="Title" class="form-label">Title</label>
+                    <input class="form-control" id="Title" name="Title">
+                </div>
+
+                <div class="mb-3">
+                    <label for="Description" class="form-label">Description</label>
+                    <textarea class="form-control" id="Description" name="Description" rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="DeadLine" class="form-label">DeadLine</label>
+                    <input type="datetime-local" class="form-control" id="DeadLine" name="DeadLine">
+                </div>
+
+                <div class="mb-3">
+                    <label for="UserId" class="form-label">User Name</label>
+                    @* <input class="form-control" id="UserId" name="UserId"> *@
+
+                    <select name="UserId" class="form-select">
+                        @foreach (var item in ViewBag.Users)
+                        {
+                            <option value="@item.Id">@(item.FName + " " + item.LName)</option>
+                        }
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+                    <label for="Files" class="form-label">Files</label>
+                    <input type="file" class="form-control" name="Files" multiple>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+    </div>
+</div>

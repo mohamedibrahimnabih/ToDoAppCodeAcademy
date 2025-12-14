@@ -1,0 +1,70 @@
+﻿@model List<Request>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container rounded mt-5 bg-white p-md-5">
+    <div class="row mb-3 align-items-center my-3">
+        <div class="col-md-6">
+            <h2 class="display-6">All Requests</h2>
+        </div>
+        <div class="col-md-6 text-md-end text-start mt-2 mt-md-0">
+            <a href="/home/create" class="btn btn-success">Create</a>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Employee Name</th>
+                    <th scope="col">Publish At</th>
+                    <th scope="col">DeadLine</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var item in Model)
+                {
+                    <tr class="bg-blue">
+                        <td class="pt-3 mt-1">@item.Title</td>
+                        <td class="pt-2">
+                            <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" class="rounded-circle" alt="">
+                            <div class="pl-lg-5 pl-md-3 pl-1 name">@(item.User.FName + " " + item.User.LName) </div>
+                        </td>
+                        <td class="pt-3 mt-1">@item.PublishAt</td>
+                        <td class="pt-3">@item.DeadLine</td>
+
+                        @if(item.Status == RequestStatus.InProcessing)
+                        {
+                            <td><span class="badge text-bg-warning">In Processing</span></td>
+                        }
+                        else if (item.Status == RequestStatus.Completed)
+                        {
+                            <td><span class="badge text-bg-success">Completed</span></td>
+                        }
+                        else if (item.Status == RequestStatus.Passed)
+                        {
+                            <td><span class="badge text-bg-secondary">Passed</span></td>
+                        }
+                         else if (item.Status == RequestStatus.Canceled)
+                        {
+                            <td><span class="badge text-bg-danger">Canceled</span></td>
+                        }
+
+                        <td>
+                            <a href="/home/details?id=#" type="button" class="btn btn-info">Details</a>
+                            <a href="/home/edit?id=#" type="button" class="btn btn-warning">Edit</a>
+                            <a href="/home/delete?id=#" class="btn btn-danger btn-delete">Delete</a>
+                        </td>
+                    </tr>
+                    <tr id="spacing-row">
+                        <td></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
