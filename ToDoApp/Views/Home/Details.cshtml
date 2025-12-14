@@ -1,0 +1,55 @@
+﻿@model Request
+
+<div class="container">
+    <div class="row mb-3 align-items-center my-3">
+        <div class="col-md-12">
+            <h2 class="display-6">Details Request</h2>
+        </div>
+    </div>
+
+    <div class="row my-3">
+        <div class="col-12">
+            <form method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="Title" class="form-label">Title</label>
+                    <input class="form-control" id="Title" name="Title" value="@Model.Title" disabled>
+                </div>
+
+                <div class="mb-3">
+                    <label for="Description" class="form-label">Description</label>
+                    <textarea class="form-control" id="Description" name="Description" rows="3" disabled>@Model.Description</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="DeadLine" class="form-label">DeadLine</label>
+                    <input type="datetime-local" class="form-control" id="DeadLine" name="DeadLine" value="@Model.DeadLine" disabled>
+                </div>
+
+                <div class="mb-3">
+                    <label for="User" class="form-label">User</label>
+                    <input type="text" class="form-control" id="User" name="User" value="@(Model.User.FName + " " + Model.User.LName)" disabled>
+                </div>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in ViewBag.RequestFiles)
+                        {
+                            <tr>
+                                <td>@item.FileName</td>
+                                <td>
+                                    <a href="~/images/files/@item.FileName" type="button" class="btn btn-info" download>Download</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </form>
+        </div>
+    </div>
+</div>

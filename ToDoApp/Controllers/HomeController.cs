@@ -85,6 +85,17 @@ namespace ToDoApp.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
+        public IActionResult Details(int id)
+        {
+            var request = _context.Requests.AsNoTracking().Include(e=>e.User).FirstOrDefault(e => e.Id == id);
+
+            var requestFiles = _context.RequestFiles.Where(e=>e.RequestId == id);
+            ViewBag.RequestFiles = requestFiles.ToList();
+
+            return View(request);
+        }
+
         public IActionResult Privacy()
         {
             return View();
